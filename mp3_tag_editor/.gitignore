@@ -1,0 +1,17 @@
+# Block compiled binary outputs
+bin/
+obj/
+a.out
+
+# Block raw testing audio tracks from bloating Git history
+samples/
+
+# Block dirty compiler precompiled header leftovers
+*.gch
+
+# Block system and text editor backup files
+.DS_Store
+Thumbs.db
+*.swp
+*~
+

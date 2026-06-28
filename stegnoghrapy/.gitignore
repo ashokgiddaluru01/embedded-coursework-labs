@@ -1,0 +1,22 @@
+# Block compiled output folders completely
+bin/
+obj/
+a.out
+
+# Block dynamic program runtime output captures inside test zones
+data/outputs/
+*.bmp
+*.txt
+!data/inputs/*.bmp
+!data/inputs/*.txt
+!README.md
+
+# Block transient automation script patches
+*.sh
+
+# Block operating system tracker buffers
+.DS_Store
+Thumbs.db
+*.swp
+*~
+

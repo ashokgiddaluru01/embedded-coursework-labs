@@ -1,0 +1,14 @@
+minishell
+*.o
+*.out
+obj/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*~
+!external_commands.txt
+!README.md
+!Makefile
+!setup.sh

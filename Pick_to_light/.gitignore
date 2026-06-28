@@ -1,0 +1,43 @@
+# ====================================================================
+# STEP 1: GLOBAL BLOCK
+# Ignore absolutely everything across all sub-projects by default
+# ====================================================================
+*
+.*
+
+# ====================================================================
+# STEP 2: REPOSITORY WHITELISTS
+# Open paths for the main tracking configurations and documentation
+# ====================================================================
+!Makefile
+!README.md
+!.gitignore
+!.github/
+!.github/workflows/
+!.github/workflows/dual-firmware-ci.yml
+
+# ====================================================================
+# STEP 3: SUB-PROJECT ROOT FOLDER WHITELISTS
+# Allow Git to step inside the Master and Slave directories
+# ====================================================================
+!master/
+!master/**/
+!slave/
+!slave/**/
+
+# ====================================================================
+# STEP 4: FUNCTIONAL EXTENSION WHITELISTS
+# Explicitly un-ignore only source scripts and build automation templates
+# ====================================================================
+!*.c
+!*.h
+!Makefile
+
+# ====================================================================
+# STEP 5: OVERRIDE FILTERS
+# Re-block hidden OS metadata files that might match whitelists
+# ====================================================================
+.DS_Store
+Thumbs.db
+*.swp
+*~

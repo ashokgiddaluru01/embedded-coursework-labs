@@ -1,0 +1,24 @@
+# Ignore the entire build and bin output directories
+build/
+bin/
+
+# Object files and compilation intermediates
+*.o
+*.obj
+
+# Windows executables
+*.exe
+
+# Temporary files and scratchpads
+temp.txt
+*.tmp
+*.log
+
+# Editor and OS tracking files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*~
+

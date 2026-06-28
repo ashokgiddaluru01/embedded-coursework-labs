@@ -1,0 +1,11 @@
+# Block compiled output folders completely
+bin/
+obj/
+a.out
+
+# Block system and text editor backup files
+.DS_Store
+Thumbs.db
+*.swp
+*~
+

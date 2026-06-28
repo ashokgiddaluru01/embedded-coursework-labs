@@ -1,0 +1,36 @@
+
+!.gitignore
+!.github/
+!.github/workflows/
+!.github/workflows/tftp-ci.yml
+
+# ====================================================================
+# STEP 3: SUB-PROJECT DIRECTORY WHITELISTS
+# Allow Git to step inside the Client and Server source blocks
+# ====================================================================
+!client/
+!client/**/
+!server/
+!server/**/
+
+# ====================================================================
+# STEP 4: FUNCTIONAL EXTENSION WHITELISTS
+# Explicitly un-ignore only source files and child build targets
+# ====================================================================
+!*.c
+!*.h
+!Makefile
+
+# ====================================================================
+# STEP 5: OVERRIDE FILTERS
+# Explicitly re-block local test artifacts and compiled binaries
+# ====================================================================
+bin/
+obj/
+a.out
+*.txt
+.DS_Store
+Thumbs.db
+*.swp
+*~
+

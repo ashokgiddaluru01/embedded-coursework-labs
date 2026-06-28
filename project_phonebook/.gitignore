@@ -1,0 +1,14 @@
+# Block compiled machine outputs and temporary binaries
+bin/
+obj/
+a.out
+
+# Block dynamic runtime database records to ensure clean code commits
+data/phonebook.csv
+
+# Block hidden operating system trackers and swap buffers
+.DS_Store
+Thumbs.db
+*.swp
+*~
+

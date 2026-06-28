@@ -1,0 +1,18 @@
+# Block compiled machine outputs and temporary binaries
+bin/
+obj/
+a.out
+
+# Block generated HTML test documents from messing up code history
+outputs/*.html
+*.html
+
+# Block code navigation tagging index tables
+tags
+
+# Block hidden operating system trackers and swap buffers
+.DS_Store
+Thumbs.db
+*.swp
+*~
+

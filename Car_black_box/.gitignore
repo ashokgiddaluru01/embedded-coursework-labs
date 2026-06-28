@@ -1,0 +1,25 @@
+# 1. Ignore absolutely everything in the project by default
+*
+.*
+
+# 2. Whitelist structural source and documentation directories (Keep trailing slashes)
+!src/
+!include/
+!.github/
+!nbproject/
+
+# 3. Whitelist core root configuration files
+!Makefile
+!README.md
+!.gitignore
+
+# 4. Explicitly re-ignore private/local user settings inside whitelisted directories
+nbproject/private/
+nbproject/Makefile-local-default.mk
+build/
+dist/
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
