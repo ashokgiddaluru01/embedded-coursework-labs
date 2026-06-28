@@ -1,0 +1,52 @@
+name: Continuous Integration - Pick to Light System
+
+on:
+  push:
+    branches: [ "main", "master" ]
+    paths:
+      - 'Pick_to_light/**' 
+  pull_request:
+    branches: [ "main", "master" ]
+    paths:
+      - 'Pick_to_light/**' 
+
+defaults:
+  run:
+    working-directory: ./Pick_to_light
+
+jobs:
+  validate-nodes:
+    name: Build Node Target
+    runs-on: ubuntu-latest
+    
+    strategy:
+      fail-fast: false
+      matrix:
+        # Run parallel tracks for both separate firmware systems
+        node: [ "master", "slave" ]
+
+    steps:
+    - name: Fetch Repository Source
+      uses: actions/checkout@v4
+
+    # Direct native install of Microchip XC8 compiler tools on the runner
+    - name: Provision Microchip XC8 Toolchain
+      uses: usimd/setup-xc-action@v1
+      with:
+        compiler: 'xc8'
+        version: '1.36' # Hard-anchored to match your legacy source layout requirements
+
+    - name: Compile Target Node Firmware
+      run: |
+        cd ${{ matrix.node }}
+        make
+
+    - name: Verify Hex Binary Artifact Production
+      run: |
+        if [ -f "./${{ matrix.node }}/pic18F4580.hex" ]; then
+          echo "Build verification successful: Intel Hex image generated for ${{ matrix.node }} Node."
+        else
+          echo "Build verification failed: Flash binary artifact not found for ${{ matrix.node }} Node."
+          exit 1
+        fi
+

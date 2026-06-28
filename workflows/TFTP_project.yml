@@ -1,0 +1,49 @@
+name: Continuous Integration - TFTP System
+
+on:
+  push:
+    branches: [ "main", "master" ]
+    paths:
+      - 'TFTP_project/**' 
+  pull_request:
+    branches: [ "main", "master" ]
+    paths:
+      - 'TFTP_project/**' 
+      
+ defaults:
+  run:
+    working-directory: ./TFTP_project
+
+jobs:
+  validate-endpoints:
+    name: Build Endpoint Target
+    runs-on: ubuntu-latest
+    
+    strategy:
+      fail-fast: false
+      matrix:
+        endpoint: [ "client", "server" ]
+
+    steps:
+    - name: Fetch Repository Source
+      uses: actions/checkout@v4
+
+    - name: Install C Build Tools
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y build-essential
+
+    - name: Compile Target Endpoint Binary
+      run: |
+        cd ${{ matrix.endpoint }}
+        make
+
+    - name: Verify Binary Output Production
+      run: |
+        if [ -d "./${{ matrix.endpoint }}/bin" ]; then
+          echo "Build verification successful: Binary generated for ${{ matrix.endpoint }} sub-system."
+        else
+          echo "Build verification failed: Destination binary directory missing for ${{ matrix.endpoint }}."
+          exit 1
+        fi
+

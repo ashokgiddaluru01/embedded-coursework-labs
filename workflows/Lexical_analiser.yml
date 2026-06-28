@@ -1,0 +1,41 @@
+name: CI Pipeline - Lexical Analyser
+
+on:
+  push:
+    branches: [ "main", "master" ]
+    paths:
+      - 'Lexical_analiser/**'
+  pull_request:
+    branches: [ "main", "master" ]
+    paths:
+      - 'Lexical_analiser/**'
+defaults:
+  run:
+    working-directory: ./Lexical_analiser
+
+jobs:
+  validate-and-build:
+    name: Execute Code Build and Verification
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Fetch Repository Source
+      uses: actions/checkout@v4
+
+    - name: Install Development Tools
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y build-essential
+
+    - name: Run Build Script
+      run: make
+
+    - name: Verify Executable Production
+      run: |
+        if [ -f "./bin/lexical_analyser" ]; then
+          echo "Build verification successful: Binary generated."
+        else
+          echo "Build verification failed: Executable not found."
+          exit 1
+        fi
+

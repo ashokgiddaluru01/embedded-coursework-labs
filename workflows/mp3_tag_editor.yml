@@ -1,0 +1,42 @@
+name: CI Pipeline - MP3 Tag Editor
+
+on:
+  push:
+    branches: [ "main", "master" ]
+    paths:
+      - 'mp3_tag_editor/**' 
+  pull_request:
+    branches: [ "main", "master" ]
+    paths:
+      - 'mp3_tag_editor/**' 
+      
+ defaults:
+  run:
+    working-directory: ./mp3_tag_editor
+
+jobs:
+  build-and-verify:
+    name: Execute C++ Compilation Check
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Fetch Repository Source
+      uses: actions/checkout@v4
+
+    - name: Install C++ Build Tools
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y build-essential
+
+    - name: Run Make Script
+      run: make
+
+    - name: Verify Executable Creation
+      run: |
+        if [ -f "./bin/mp3_tag_editor" ]; then
+          echo "Build successful: C++ binary artifact produced."
+        else
+          echo "Build failed: Executable missing."
+          exit 1
+        fi
+

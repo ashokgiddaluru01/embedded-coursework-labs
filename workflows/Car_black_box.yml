@@ -1,0 +1,44 @@
+name: Embedded Firmware CI - Car Black Box
+
+on:
+  push:
+    branches: [ "main", "master" ]
+    paths:
+      - 'Car_black_box/**' 
+  pull_request:
+    branches: [ "main", "master" ]
+    paths:
+      - 'Car_black_box/**' 
+      
+  defaults:
+    run:
+      working-directory: ./Car_black_box
+
+jobs:
+  firmware-build:
+    name: Execute XC8 Microchip Compilation
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Fetch Repository Source
+      uses: actions/checkout@v4
+
+    # Downloads the official microchip XC8 compiler driver directly to the runner
+    - name: Provision Microchip XC8 Toolchain
+      uses: usimd/setup-xc-action@v1
+      with:
+        compiler: 'xc8'
+        version: '2.45' # Set this to match your local compiler version exactly
+
+    - name: Run Modular Compilation Wrapper
+      run: make
+
+    - name: Verify Hardware Production Hex Binary
+      run: |
+        if [ -f "./dist/default/production/sample_code.X.production.hex" ]; then
+          echo "Build verification successful: Microcontroller firmware flash image generated."
+        else
+          echo "Build verification failed: Destination binary target not found."
+          exit 1
+        fi
+

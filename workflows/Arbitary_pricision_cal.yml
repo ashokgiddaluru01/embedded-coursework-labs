@@ -1,0 +1,41 @@
+name: CI Pipeline - Arbitrary Precision Calculator
+
+on:
+  push:
+    branches: [ "main", "master" ]
+    paths:
+      - 'Arbitary_pricision_cal/**'  
+  pull_request:
+    branches: [ "main", "master" ]
+    paths:
+      - 'Arbitary_pricision_cal/**'  
+  defaults:
+    run:
+      working-directory: ./Arbitary_pricision_cal 
+
+jobs:
+  build:
+    name: Compile and Verify Binary
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout Source Code
+      uses: actions/checkout@v4
+
+    - name: Install Build Essentials
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y build-essential
+
+    - name: Execute Makefile Compilation
+      run: make
+
+    - name: Verify Executable Artifact
+      run: |
+        if [ -f "./Arbitary_precision_cal" ]; then
+          echo "Build verification successful: Executable generated."
+        else
+          echo "Build verification failed: Executable artifact not found."
+          exit 1
+        fi
+

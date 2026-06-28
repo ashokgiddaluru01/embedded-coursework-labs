@@ -1,0 +1,43 @@
+name: CI Pipeline - Steganography Engine
+
+on:
+  push:
+    branches: [ "main", "master" ]
+    paths:
+      - 'stegnoghrapy/**' 
+  pull_request:
+    branches: [ "main", "master" ]
+    paths:
+      - 'stegnoghrapy/**' 
+
+defaults:
+  run:
+    working-directory: ./stegnoghrapy # <-- 3. Changes here
+
+
+jobs:
+  validate-and-build:
+    name: Execute Code Build and Verification
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Fetch Repository Source
+      uses: actions/checkout@v4
+
+    - name: Install Development Tools
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y build-essential
+
+    - name: Run Build Script
+      run: make
+
+    - name: Verify Executable Production
+      run: |
+        if [ -f "./bin/steg_engine" ]; then
+          echo "Build verification successful: Binary generated."
+        else
+          echo "Build verification failed: Executable not found."
+          exit 1
+        fi
+

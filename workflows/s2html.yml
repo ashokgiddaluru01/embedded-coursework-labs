@@ -1,0 +1,42 @@
+name: CI Pipeline - Source to HTML Converter
+
+on:
+  push:
+    branches: [ "main", "master" ]
+    paths:
+      - 's2html/**'  
+  pull_request:
+    branches: [ "main", "master" ]
+    paths:
+      - 's2html/**' 
+      
+defaults:
+  run:
+    working-directory: ./s2html
+
+jobs:
+  validate-and-build:
+    name: Execute Code Build and Verification
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Fetch Repository Source
+      uses: actions/checkout@v4
+
+    - name: Install Development Tools
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y build-essential
+
+    - name: Run Build Script
+      run: make
+
+    - name: Verify Executable Production
+      run: |
+        if [ -f "./bin/s2html" ]; then
+          echo "Build verification successful: Binary generated."
+        else
+          echo "Build verification failed: Executable not found."
+          exit 1
+        fi
+

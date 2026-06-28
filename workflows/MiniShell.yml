@@ -1,0 +1,49 @@
+name: Minishell CI Pipeline
+
+on:
+  push:
+    branches: [ "main", "master" ]
+    paths:
+      - 'MiniShell/**'  
+  pull_request:
+    branches: [ "main", "master" ]
+    paths:
+      - 'MiniShell/**'  
+      
+  defaults:
+    run:
+      working-directory: ./MiniShell 
+
+jobs:
+  build:
+    name: Compile and Verify Execution
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout Source Code
+      uses: actions/checkout@v4
+
+    - name: Set up Environment Directories
+      run: |
+        mkdir -p src include
+        # Safely migrate files if they haven't been moved yet
+        mv *.c src/ 2>/dev/null || true
+        mv *.h include/ 2>/dev/null || true
+
+    - name: Compile Minishell
+      run: |
+        if [ -f Makefile ]; then
+          make
+        else
+          echo "⚠️ Makefile not found! Falling back to raw GCC compilation."
+          gcc -Wall -Wextra -Werror src/*.c -Iinclude -o minishell
+        fi
+
+    - name: Verify Executable Presence
+      run: |
+        if [ ! -f ./minishell ]; then
+          echo "❌ Error: 'minishell' binary was not generated!"
+          exit 1
+        fi
+        echo "✅ Success: 'minishell' compiled cleanly."
+
